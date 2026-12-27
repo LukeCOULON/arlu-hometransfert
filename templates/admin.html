@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Administration — Hometransfer{% endblock %}
+{% block content %}
+  <section class="page-intro">
+    <p class="eyebrow">ADMINISTRATION</p>
+    <h1>État du service</h1>
+    <p class="lead">Vue d’ensemble du stockage et du trafic mesuré par Hometransfer.</p>
+  </section>
+  <section class="stats-grid">
+    <article class="stat-card"><p class="eyebrow">STOCKAGE ACTUEL</p><strong>{{ format_bytes(total_storage) }}</strong><span class="muted">fichiers encore disponibles</span></article>
+    <article class="stat-card"><p class="eyebrow">REÇU · 7 JOURS</p><strong>{{ format_bytes(weekly_incoming) }}</strong><span class="muted">données reçues par Hometransfer</span></article>
+    <article class="stat-card"><p class="eyebrow">ENVOYÉ · 7 JOURS</p><strong>{{ format_bytes(weekly_outgoing) }}</strong><span class="muted">données servies par Hometransfer</span></article>
+  </section>
+  <section class="section-block">
+    <div class="section-heading"><div><p class="eyebrow">ACTIVITÉ RÉSEAU</p><h2>Les 7 derniers jours</h2></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Jour (UTC)</th><th>Stockage ajouté</th><th>Reçu</th><th>Envoyé</th></tr></thead>
+        <tbody>
+          {% for day in days %}
+            <tr><td>{{ day.date.isoformat() }}</td><td>{{ format_bytes(day.stored) }}</td><td>{{ format_bytes(day.incoming) }}</td><td>{{ format_bytes(day.outgoing) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small-note">Le trafic représente les tailles de fichiers reçues et servies par Hometransfer. Il ne mesure pas le trafic des autres services de la machine.</p>
+  </section>
+{% endblock %}

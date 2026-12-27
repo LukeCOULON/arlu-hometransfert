@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "signup" %}Créer un compte{% else %}Connexion{% endif %} — Hometransfer{% endblock %}
+{% block content %}
+  <section class="auth-card">
+    <p class="eyebrow">HOMETRANSFER BY ARLU</p>
+    <h1>{% if mode == "signup" %}Créer un compte{% else %}Connexion{% endif %}</h1>
+    <p class="muted">{% if mode == "signup" %}Un compte donne accès aux transferts longue durée et à votre drive privé.{% else %}Retrouvez vos fichiers et votre espace drive.{% endif %}</p>
+    <form method="post" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nom d’utilisateur
+        <input name="username" autocomplete="username" minlength="3" maxlength="32" required>
+      </label>
+      <label>Mot de passe
+        <input name="password" type="password" autocomplete="{% if mode == 'signup' %}new-password{% else %}current-password{% endif %}" {% if mode == "signup" %}minlength="12"{% endif %} required>
+        {% if mode == "signup" %}<small>12 caractères minimum.</small>{% endif %}
+      </label>
+      <button class="button button-dark" type="submit">{% if mode == "signup" %}Créer mon compte{% else %}Se connecter{% endif %}</button>
+    </form>
+    <p class="auth-switch">{% if mode == "signup" %}Déjà inscrit·e ? <a href="{{ url_for('login') }}">Se connecter</a>{% else %}Pas encore de compte ? <a href="{{ url_for('signup') }}">S’inscrire</a>{% endif %}</p>
+  </section>
+{% endblock %}

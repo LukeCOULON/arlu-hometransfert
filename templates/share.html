@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ file.original_name }} — Hometransfer by ARLU{% endblock %}
+{% block head %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hometransfer by ARLU">
+  <meta property="og:title" content="{{ file.original_name }}">
+  <meta property="og:description" content="{{ format_bytes(file.size) }} · Ouvrir pour télécharger ce fichier.">
+  <meta property="og:url" content="{{ share_url }}">
+  <meta property="og:image" content="{{ preview_url }}">
+  <meta property="og:image:secure_url" content="{{ preview_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aperçu de {{ file.original_name }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ file.original_name }}">
+  <meta name="twitter:description" content="{{ format_bytes(file.size) }} · Ouvrir pour télécharger ce fichier.">
+  <meta name="twitter:image" content="{{ preview_url }}">
+{% endblock %}
+{% block content %}
+  <section class="share-card">
+    <p class="eyebrow">{% if file.kind == "drive" %}FICHIER PARTAGÉ{% else %}TRANSFERT{% endif %}</p>
+    <h1>{{ file.original_name }}</h1>
+    <p class="muted">{{ format_bytes(file.size) }}{% if file.owner_name %} · partagé par {{ file.owner_name }}{% endif %}</p>
+    <a class="share-preview" href="{{ download_url }}" aria-label="Télécharger {{ file.original_name }}">
+      <img src="{{ preview_url }}" alt="Aperçu de {{ file.original_name }}" width="1200" height="630">
+    </a>
+    {% if file.expires_at %}
+      <p class="notice">Ce lien expirera le {{ file.expires_at[:16].replace("T", " à ") }} UTC.</p>
+    {% else %}
+      <p class="notice">Ce lien reste disponible tant que son propriétaire ne le désactive pas.</p>
+    {% endif %}
+    <section class="share-link-block" aria-label="Lien de partage">
+      <label for="share-url">Lien direct</label>
+      <div class="share-link-control">
+        <input id="share-url" type="text" value="{{ share_url }}" readonly data-share-url>
+        <button class="button" type="button" data-copy-link>Copier</button>
+      </div>
+      <p class="share-status muted" role="status" aria-live="polite" data-share-status></p>
+    </section>
+    <div class="share-actions">
+      <a class="button button-dark" href="{{ download_url }}" download="{{ file.original_name }}">Télécharger le fichier</a>
+      <button class="button" type="button" data-share-link data-title="{{ file.original_name }}" data-description="{{ format_bytes(file.size) }}">Partager</button>
+      <a class="button" href="{{ url_for('qr_code', token=file.share_token) }}">Afficher le QR code</a>
+    </div>
+    <p class="ios-download-help muted">Sur iPhone ou iPad, si l’aperçu s’ouvre, touchez <strong>Partager</strong> puis <strong>Enregistrer dans Fichiers</strong>.</p>
+  </section>
+{% endblock %}
