@@ -13,8 +13,9 @@ python3 setup.py
 ```
 
 L’installateur, basé sur `setup_template.py`, crée `.venv`, installe les
-dépendances et le générateur QR natif, initialise SQLite et prépare un `.env`
-avec une clé secrète aléatoire. Ensuite :
+dépendances et le générateur QR natif, initialise SQLite, génère le modèle
+`.env.example` puis prépare un `.env` avec une clé secrète aléatoire. Ces deux
+fichiers de configuration sont créés localement par `setup.py`. Ensuite :
 
 ```bash
 python start.py

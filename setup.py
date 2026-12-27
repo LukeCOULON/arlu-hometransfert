@@ -7,6 +7,19 @@ import secrets
 
 import setup_template as installer
 
+ENVIRONMENT_TEMPLATE = """# Générer une clé aléatoire avec : python -c "import secrets; print(secrets.token_hex(32))"
+HOMETRANSFERT_SECRET_KEY=
+
+# Secrets des comptes dont les noms figurent dans ADMIN_USERS / WHITELIST_USERS
+# dans start.py. Format : nom=secret,nom2=secret2
+HOMETRANSFERT_ADMIN_PASSWORDS=
+HOMETRANSFERT_WHITELIST_PASSWORDS=
+
+# URL publique utilisée pour générer les QR codes, sans slash final.
+# Exemple : HOMETRANSFERT_PUBLIC_URL=https://transfert.exemple.fr
+HOMETRANSFERT_PUBLIC_URL=
+"""
+
 installer.PROJECT_NAME = "Hometransfer by ARLU"
 installer.PROJECT_VERSION = "0.1.0"
 installer.PROJECT_DESCRIPTION = "Transferts de fichiers privés, simples et hébergés chez vous."
@@ -36,11 +49,15 @@ installer.PROJECT_DIRECTORIES = [
 
 
 def create_environment_file():
-    destination = Path(__file__).resolve().parent / ".env"
+    project_root = Path(__file__).resolve().parent
+    example = project_root / ".env.example"
+    if not example.exists():
+        example.write_text(ENVIRONMENT_TEMPLATE, encoding="utf-8")
+
+    destination = project_root / ".env"
     if destination.exists():
         installer.log("Existing .env preserved.", "WARNING")
         return
-    example = Path(__file__).resolve().parent / ".env.example"
     content = example.read_text(encoding="utf-8")
     content = content.replace(
         "HOMETRANSFERT_SECRET_KEY=",
