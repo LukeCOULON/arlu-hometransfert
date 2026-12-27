@@ -43,6 +43,30 @@ utilisateurs sont stockés sous forme de hash.
 Si un même compte est administrateur et whitelisté, son secret administrateur
 est utilisé.
 
+### Ajouter ou retirer un utilisateur
+
+Depuis le dossier du projet, lancez la commande correspondant à l’opération.
+Le script demande ensuite le nom de l’utilisateur et met à jour la liste
+concernée au début de `start.py` :
+
+```bash
+python manage_users.py add-admin
+python manage_users.py remove-admin
+python manage_users.py add-whitelist
+python manage_users.py remove-whitelist
+```
+
+Arrêtez le serveur avant la modification, puis redémarrez-le après. Lors d’un
+ajout, ajoutez aussi le secret dans `.env` (`HOMETRANSFERT_ADMIN_PASSWORDS`
+pour un administrateur ou `HOMETRANSFERT_WHITELIST_PASSWORDS` pour un utilisateur
+whitelisté). Chaque compte réservé doit utiliser ce secret lors de son
+inscription. Lors d’un retrait, supprimez aussi son entrée de mot de passe de
+`.env`.
+
+Retirer un nom d’une liste enlève les privilèges associés, mais ne supprime pas
+le compte ni ses fichiers. S’il n’est plus dans aucune des deux listes, son
+compte existant reste un compte standard et peut toujours se connecter.
+
 Pour les QR codes accessibles hors de la machine, définissez l’adresse publique :
 
 ```dotenv

@@ -9,6 +9,7 @@ class UninstallTests(unittest.TestCase):
     def make_project(self, root):
         (root / "setup_template.py").write_text("original template", encoding="utf-8")
         (root / "app.py").write_text("application", encoding="utf-8")
+        (root / "manage_users.py").write_text("user manager", encoding="utf-8")
         (root / "start.py").write_text("launcher", encoding="utf-8")
         (root / "uninstall.py").write_text("uninstaller", encoding="utf-8")
         (root / ".env").write_text("secret", encoding="utf-8")
@@ -27,6 +28,7 @@ class UninstallTests(unittest.TestCase):
             self.assertEqual((root / "setup_template.py").read_text(), "original template")
             self.assertTrue((root / "data" / "drive" / "file.txt").is_file())
             self.assertFalse((root / "app.py").exists())
+            self.assertFalse((root / "manage_users.py").exists())
             self.assertFalse((root / "start.py").exists())
             self.assertTrue((root / "uninstall.py").exists())
             self.assertFalse((root / ".env").exists())

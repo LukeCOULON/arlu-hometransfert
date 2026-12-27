@@ -14,6 +14,7 @@ PROJECT_FILES = (
     ".gitignore",
     "README.md",
     "app.py",
+    "manage_users.py",
     "requirements.txt",
     "setup.py",
     "start.py",
